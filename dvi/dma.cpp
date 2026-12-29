@@ -65,7 +65,9 @@ namespace dvi
         DVI_DUMP("Active:\n");
         listActive_.setupListForActive(timing, cfgs_, reinterpret_cast<uint32_t *>(SRAM_BASE)); // この時点ではなんでもいい
         DVI_DUMP("ActiveError:\n");
-        listActiveError_.setupListForActive(timing, cfgs_, nullptr);
+        // A line that is not there in time is black, which is hardly seen; it used to be red
+        // (TMDSRedSym_). DVI::getMissedLines() counts them.
+        listActiveError_.setupListForActive(timing, cfgs_, nullptr, TMDSBlackSym_);
         DVI_DUMP("ActiveBlank:\n");
         listActiveBlank_.setupListForActive(timing, cfgs_, nullptr, TMDSBlackSym_);
 
