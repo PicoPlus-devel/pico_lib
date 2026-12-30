@@ -309,7 +309,7 @@ namespace dvi
             // alignment が4なのを期待する…
             for (auto &v : lineBuffers_)
             {
-                v.resize(w);
+                v.resize(w / 2); // each pixel is shown twice
                 freeLineQueue_.enque(&v);
             }
         }
@@ -499,7 +499,7 @@ namespace dvi
         auto srcLine = validLineQueue_.deque();
 
         encodeTMDS_RGB555(dstTMDS->data(),
-                          srcLine.buffer->data(), srcLine.buffer->size());
+                          srcLine.buffer->data(), timing_->hActivePixels);
 
         validTMDSQueue_.enque({srcLine.line * N_LINE_PER_DATA, N_LINE_PER_DATA, dstTMDS});
         freeLineQueue_.enque(std::move(srcLine.buffer));
@@ -518,7 +518,7 @@ namespace dvi
         auto dstTMDS = freeTMDSQueue_.deque();
         auto srcLine = validLineQueue_.deque();
 
-        encodeLine12bpp(dstTMDS, srcLine.line, srcLine.buffer->data(), srcLine.buffer->size());
+        encodeLine12bpp(dstTMDS, srcLine.line, srcLine.buffer->data(), timing_->hActivePixels);
         // The line buffer belongs to the driver: give it back to the producer.
         freeLineQueue_.enque(std::move(srcLine.buffer));
     }
@@ -577,7 +577,7 @@ namespace dvi
         auto dstTMDS = freeTMDSQueue_.deque();
         auto srcLine = validLineQueue_.deque();
 
-        encodeLine12bppScaled16_7(dstTMDS, srcLine.line, srcLine.buffer->data(), srcLine.buffer->size(),
+        encodeLine12bppScaled16_7(dstTMDS, srcLine.line, srcLine.buffer->data(), timing_->hActivePixels,
                                   srcPixelOfs, dstPixelOfs, dstPixels);
         // The line buffer belongs to the driver: give it back to the producer.
         freeLineQueue_.enque(std::move(srcLine.buffer));

@@ -142,7 +142,8 @@ namespace dvi
         // Only the line pool needs to grow. Core1 drains it into TMDS buffers
         // as fast as it can and then blocks on the (small) free TMDS pool, so
         // the producer's lead simply accumulates as queued line buffers.
-        // Each costs hActivePixels * sizeof(PixelType) = 1280 bytes at 640 wide.
+        // Each holds hActivePixels / 2 pixels, as every pixel is shown twice:
+        // 640 bytes at 640 wide.
         //
         // Default stays at 5 so other users of this library are unaffected;
         // override with -DDVI_N_LINE_BUFFERS=n.
